@@ -4,7 +4,7 @@
 # for linux/amd64 and linux/arm64 (ADR 0003). Dependabot updates the digests.
 # Both stages must use the same Python image: the virtualenv links to its interpreter.
 
-FROM ghcr.io/astral-sh/uv:0.13.8@sha256:5cc1805e2426484abca4ad46ea783bab281fdb225fd82d8ce6d66a81254bac85 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f AS uv
 
 # ---- build: resolve the locked dependencies into a virtualenv ----
 FROM python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS build
