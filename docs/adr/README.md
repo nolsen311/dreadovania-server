@@ -15,7 +15,7 @@ supersedes the old one; don't rewrite history.
 | [0007](0007-separate-nro-repo.md) | Switch app lives in a separate repository | Accepted |
 | [0008](0008-ci-supply-chain.md) | CI/CD supply-chain baseline | Accepted |
 | [0009](0009-claude-authorship-and-dco.md) | Claude authorship, maintainer sign-off (DCO) | Accepted |
-| [0010](0010-phase0-randovania-findings.md) | Phase 0: Randovania runs headless through its CLI | Accepted |
+| [0010](0010-phase0-randovania-findings.md) | Phase 0: Randovania runs headless through its CLI | Accepted; decision 6 superseded by 0030 |
 | [0011](0011-phase1-plan.md) | Phase 1 plan: jobs, generation API, sign-in, first screens | Accepted |
 | [0012](0012-signoff-by-comment.md) | Sign off and merge with a `/signoff` comment | Accepted |
 | [0013](0013-phase2-patching.md) | Phase 2 plan: patching seeds with the user's own game files | Accepted |
@@ -35,3 +35,4 @@ supersedes the old one; don't rewrite history.
 | [0027](0027-suit-mods-measured.md) | Extra mods, measured: what a suit-colour mod replaces, and a "suit only" choice | Proposed |
 | [0028](0028-publish-arm64.md) | Publish arm64 images: build py-tegra-swizzle from source, each platform natively | Proposed |
 | [0029](0029-release-candidates.md) | Release candidates: `X.Y.Z-rc.N`, never `latest` | Proposed |
+| [0030](0030-randovania-12-1.md) | Randovania 12.1.0: no cryptography override | Proposed |

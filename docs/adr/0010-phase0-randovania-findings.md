@@ -1,6 +1,6 @@
 # 0010. Phase 0: Randovania runs headless through its CLI
 
-- Status: Accepted
+- Status: Accepted; decision 6 superseded by [ADR 0030](0030-randovania-12-1.md)
 - Date: 2026-11-07
 - Refines [ADR 0002](0002-randovania-integration.md) and records an arm64
   blocker for [ADR 0003](0003-x86-first-arm64-ready.md).
