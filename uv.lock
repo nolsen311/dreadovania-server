@@ -15,7 +15,6 @@ required-markers = [
 ]
 
 [manifest]
-overrides = [{ name = "cryptography", specifier = ">=50" }]
 build-constraints = [
     { name = "semantic-version", specifier = "==2.10.0" },
     { name = "setuptools", specifier = "==84.2.1" },
@@ -336,7 +335,7 @@ requires-dist = [
     { name = "mercury-engine-data-structures", specifier = "==0.36.2" },
     { name = "open-dread-rando", specifier = "==2.21.0" },
     { name = "pydantic-settings", specifier = ">=2.16.2" },
-    { name = "randovania", specifier = "==12.0.0" },
+    { name = "randovania", specifier = "==12.1.0" },
     { name = "sigstore", specifier = ">=4.5.1" },
     { name = "uvicorn", specifier = ">=0.54.0" },
     { name = "webauthn", specifier = ">=2" },
@@ -920,7 +919,7 @@ asyncio-client = [
 
 [[package]]
 name = "randovania"
-version = "12.0.0"
+version = "12.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiofiles" },
@@ -943,9 +942,9 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "zstandard" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b0/93/51e316c24f5c337817ed5cfc4f9ed849c895552bd5911d913ce5b9026e92/randovania-12.0.0.tar.gz", hash = "sha256:30b46a4325d094af0f3293046b2940dffc5acea7434d0e7e2cb68e80cd6957b6", size = 35799774, upload-time = "2026-11-01T16:44:31.378Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/3d/db/f5d2366a8dd458d676e52cd7795fda57bf2414c338f25e78e00a0cab5f05/randovania-12.1.0.tar.gz", hash = "sha256:64ea61c3a27f7873d1e0e7d5a75340887cdae8ee68205c5bc0511913a6eb3297", size = 35827699, upload-time = "2026-12-01T19:47:03.676Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/0c/47/6e8e800629bfeb3ec0718abb76359548bd70ed18cddf0184ad838a569ac4/randovania-12.0.0-py3-none-any.whl", hash = "sha256:3d4068c0812d24e1acb82b1d6993890a4b73d6180e64c9db91fd85ef88cac595", size = 33197557, upload-time = "2026-11-01T16:44:27.006Z" },
+    { url = "https://files.pythonhosted.org/packages/f6/3f/a2e2032dd408b0503296fc3e804b322e6db5401d498498de1fc244394072/randovania-12.1.0-py3-none-any.whl", hash = "sha256:8353328659a420fb4d064cf1dfaed10d24fc3527d39ba31b70e14bab93a162d1", size = 33205744, upload-time = "2026-12-01T19:46:59.633Z" },
 ]
 
 [[package]]

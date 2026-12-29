@@ -48,18 +48,19 @@ def test_dread_patcher_pin_matches_randovania() -> None:
     )
 
 
-def test_cryptography_override_still_needed() -> None:
-    """pyproject.toml overrides Randovania's cryptography<49 pin (ADR 0010).
+def test_cryptography_has_the_fixes() -> None:
+    """cryptography stays at 50 or later, which fixes three CVEs (ADRs 0010 and 0030).
 
-    Fails when the override stops being active, or when Randovania itself
-    allows a fixed release, which means the override should be removed.
+    Randovania 12.0.0 pinned cryptography<49, so pyproject.toml overrode its pin.
+    From 12.1.0 Randovania allows any version, so our own `cryptography>=50`
+    requirement keeps the floor without an override.
     """
-    assert Version(version("cryptography")) >= Version("50"), "override not active"
+    assert Version(version("cryptography")) >= Version("50")
     pins = [Requirement(r) for r in requires("randovania") or [] if r.startswith("cryptography")]
     assert len(pins) == 1, pins
-    assert not pins[0].specifier.contains("50.0.0"), (
-        f"randovania {version('randovania')} now allows {pins[0].specifier}: remove "
-        "override-dependencies from pyproject.toml and update ADR 0010"
+    assert pins[0].specifier.contains("50.0.0"), (
+        f"randovania {version('randovania')} pins cryptography {pins[0].specifier} again, "
+        "below the fixed release: see ADR 0010 decision 6"
     )
 
 
