@@ -149,12 +149,14 @@ class RandovaniaRunner:
         self, request: GenerateRequest, workdir: Path, on_progress: ProgressCallback
     ) -> GenerateResult:
         output = workdir / "seed.rdvgame"
-        permalink: str | None = None
+        # Randovania prints "Permalink: ..." only when generating from presets; from a
+        # permalink it prints just the hash, so the permalink is the one we were given.
+        permalink: str | None = request.permalink
         seed_hash: str | None = None
 
         def on_line(line: str) -> None:
             nonlocal permalink, seed_hash
-            if match := _PERMALINK_LINE.match(line):
+            if request.permalink is None and (match := _PERMALINK_LINE.match(line)):
                 permalink = match.group(1)
             elif match := _HASH_LINE.search(line):
                 seed_hash = match.group(1)

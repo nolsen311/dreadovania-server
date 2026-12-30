@@ -30,6 +30,11 @@ FAKE = textwrap.dedent(
         print("Permalink: X", flush=True)
         print("Traceback: something broke", file=sys.stderr, flush=True)
         sys.exit(3)
+    elif mode == "from-permalink":
+        # Like Randovania's generate-from-permalink: only the hash, no "Permalink:" line.
+        print("Creating item pool", flush=True)
+        json.dump({"schema_version": 1, "info": {}}, open(output, "w"))
+        print("Took 0.1 seconds. Hash: EFGH5678", flush=True)
     elif mode == "no-hash":
         json.dump({"schema_version": 1, "info": {}}, open(output, "w"))
     elif mode == "bad-output":
@@ -172,6 +177,35 @@ async def test_real_randovania_treats_a_flag_like_permalink_as_data(tmp_path) ->
             GenerateRequest(permalink="--race"), tmp_path, lambda _: None
         )
     assert not (tmp_path / "seed.rdvgame").exists()
+
+
+async def test_generate_from_permalink_keeps_the_given_permalink(fake_cli, tmp_path) -> None:
+    result = await fake_cli("from-permalink").generate(
+        GenerateRequest(permalink="DXkejfj7C5_ya_en1l85hvyDAC0-"), tmp_path, lambda _: None
+    )
+    assert result.permalink == "DXkejfj7C5_ya_en1l85hvyDAC0-"
+    assert result.seed_hash == "EFGH5678"
+
+
+async def test_real_randovania_generates_from_a_permalink(tmp_path) -> None:
+    """A seed generated from its own permalink comes back with the same hash.
+
+    Randovania's generate-from-permalink prints no "Permalink:" line, unlike
+    generate-from-presets, so this needs the real CLI to catch a parsing mistake.
+    """
+    preset = bundled_dread_presets()["starter_preset"].path
+    runner = RandovaniaRunner()
+    (tmp_path / "a").mkdir()
+    (tmp_path / "b").mkdir()
+    first = await runner.generate(
+        GenerateRequest(preset_file=preset, seed_number=12345), tmp_path / "a", lambda _: None
+    )
+    again = await runner.generate(
+        GenerateRequest(permalink=first.permalink), tmp_path / "b", lambda _: None
+    )
+    assert again.permalink == first.permalink
+    assert again.seed_hash == first.seed_hash
+    assert again.rdvgame.stat().st_size > 1000
 
 
 def test_bundled_dread_presets_include_the_starter_preset() -> None:
